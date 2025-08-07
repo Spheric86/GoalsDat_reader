@@ -1,0 +1,27 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import time
+
+# Функция для чтения данных и построения графика
+def plot_data():
+    # Чтение данных из файла
+    data = pd.read_csv(r'C:\Git\Press.txt', delimiter='\t')  # Убедитесь, что разделитель соответствует вашему файлу
+
+    # Извлечение 3-го и 5-го столбцов
+    x = data.iloc[:, 2]  # 3-й столбец (индекс 2)
+    y = data.iloc[:, 4]  # 5-й столбец (индекс 4)
+
+    # Построение графика
+    plt.clf()  # Очистка текущего графика
+    plt.plot(x, y, marker='o')
+    plt.title('График 3-го и 5-го столбцов')
+    plt.xlabel('3-й столбец')
+    plt.ylabel('5-й столбец')
+    plt.grid()
+    plt.pause(0.1)  # Обновление графика
+
+# Основной цикл
+plt.ion()  # Включение интерактивного режима
+while True:
+    plot_data()
+    plt.pause(30)  # Обновление каждые 30 секунд
